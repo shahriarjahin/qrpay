@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bangla QR — Quick Pay</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="QR Pay" />
+  <link rel="icon" href="bangla-qr-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <script src="qr-code-styling.js"></script>
+  <script src="qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="card-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <img src="bangla-qr-logo.png" alt="Bangla QR" />
+        </div>
+        <div>
+          <div class="brand-title">Bangla QR Pay</div>
+          <div class="brand-sub" id="brand-sub">Janata Bank</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="share-btn" type="button" class="icon-btn" aria-label="Share QR Image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+        <button id="settings-btn" type="button" class="icon-btn" aria-label="QR Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.44 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="card-body">
+      <div class="logos-top">
+        <div class="partner-logos">
+          <img src="logos/bkash-mark.png" alt="bKash" class="partner-logo" />
+          <img src="logos/nagad-mark.png" alt="Nagad" class="partner-logo" />
+          <img src="logos/rocket.png" alt="Rocket" class="partner-logo" />
+          <img src="logos/nexuspay.png" alt="NexusPay" class="partner-logo" />
+          <img src="logos/cellfin.jpg" alt="CellFin" class="partner-logo" />
+          <img src="logos/upay.png" alt="upay" class="partner-logo" />
+          <img src="logos/citytouch.png" alt="Citytouch" class="partner-logo" />
+          <img src="logos/astha.png" alt="BRAC Bank Astha" class="partner-logo" />
+          <img src="logos/skybanking.png" alt="EBL Skybanking" class="partner-logo" />
+          <img src="logos/pubali-pi.png" alt="Pubali PI" class="partner-logo" />
+          <img src="logos/gpay.png" alt="GPAY" class="partner-logo" />
+        </div>
+      </div>
+
+      <div class="qr-stage">
+        <div id="qr-frame-wrap" class="qr-frame-wrap">
+          <div id="qr-box" class="qr-box"></div>
+          <div id="qr-frame-label" class="qr-frame-label">SCAN ME</div>
+        </div>
+        <div class="amount-display" aria-live="polite">
+          <span class="currency">৳</span>
+          <span id="amount-text" class="value is-zero">0</span>
+          <button id="amount-back-btn" type="button" class="amount-back-btn is-disabled" aria-label="Backspace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+              <line x1="18" y1="9" x2="12" y2="15" />
+              <line x1="12" y1="9" x2="18" y2="15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Numeric Keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-clear" data-action="clear" aria-label="Clear">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn" data-key="." aria-label="Decimal point">.</button>
+      </div>
+    </div>
+
+    <!-- Settings Bottom Sheet -->
+    <div id="settings-overlay" class="settings-overlay hidden" role="dialog" aria-modal="true" aria-label="QR Settings">
+      <div class="settings-sheet">
+        <div class="settings-top">
+          <h2>QR Design Settings</h2>
+          <div class="settings-top-actions">
+            <button type="button" class="pill-btn" id="resetSettingsBtn">Reset</button>
+            <button type="button" class="pill-btn" id="closeSettingsBtn">Done</button>
+          </div>
+        </div>
+
+        <div class="settings-scroll">
+          <!-- BANK & THEME -->
+          <div class="section-block">
+            <div class="section-header">
+              <span class="section-label">Bank & Theme</span>
+            </div>
+            <div class="grid-2">
+              <div class="control-group">
+                <label for="bankSelect">Select Bank</label>
+                <select id="bankSelect">
+                  <option value="janata">Janata Bank</option>
+                  <option value="city">City Bank</option>
+                  <option value="bkash">bKash</option>
+                  <option value="sonali">Sonali Bank PLC</option>
+                  <option value="rocket">Rocket</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="appTheme">App Theme</label>
+                <select id="appTheme">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                  <option value="hishab-light">Emerald Light</option>
+                  <option value="hishab-dark">Emerald Dark</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- DESIGN -->
+          <div class="section-block">
+            <div class="section-header">
+              <span class="section-label">Design</span>
+            </div>
+            <div class="grid-2">
+              <div class="control-group">
+                <label>Dot Pattern</label>
+                <select id="dotStyle">
+                  <option value="square">Square</option>
+                  <option value="dots">Dots</option>
+                  <option value="rounded" selected>Rounded</option>
+                  <option value="extra-rounded">Extra Rounded</option>
+                  <option value="classy">Classy</option>
+                  <option value="classy-rounded">Classy Rounded</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label>Outer Corner</label>
+                <select id="cornerSquareStyle">
+                  <option value="square">Square</option>
+                  <option value="dot">Dot</option>
+                  <option value="extra-rounded" selected>Extra Rounded</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label>Inner Corner</label>
+                <select id="cornerDotStyle">
+                  <option value="square">Square</option>
+                  <option value="dot" selected>Dot</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label>Error Correction</label>
+                <select id="correctionLevel">
+                  <option value="L">Low (7%)</option>
+                  <option value="M">Medium (15%)</option>
+                  <option value="Q" selected>Quartile (25%)</option>
+                  <option value="H">High (30%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- COLORS -->
+          <div class="section-block">
+            <div class="section-header">
+              <span class="section-label">Colors</span>
+            </div>
+            <div class="preset-strip" id="themePresets">
+              <button type="button" class="preset-swatch active" data-preset="classic" title="Classic" style="background:#000"></button>
+              <button type="button" class="preset-swatch" data-preset="ocean" title="Ocean" style="background:linear-gradient(135deg,#0369a1,#0c4a6e)"></button>
+              <button type="button" class="preset-swatch" data-preset="forest" title="Forest" style="background:linear-gradient(135deg,#166534,#14532d)"></button>
+              <button type="button" class="preset-swatch" data-preset="rose" title="Rose" style="background:linear-gradient(135deg,#be123c,#881337)"></button>
+              <button type="button" class="preset-swatch" data-preset="neon" title="Neon" style="background:linear-gradient(135deg,#39ff14,#00ffff)"></button>
+              <button type="button" class="preset-swatch" data-preset="gold" title="Gold" style="background:linear-gradient(135deg,#f59e0b,#d97706)"></button>
+              <button type="button" class="preset-swatch" data-preset="midnight" title="Midnight" style="background:linear-gradient(135deg,#6366f1,#a5b4fc)"></button>
+            </div>
+            <div class="color-grid">
+              <div class="color-swatch-group">
+                <input type="color" id="bgColor" value="#ffffff" class="color-picker-input">
+                <div class="color-swatch-info">
+                  <span class="color-swatch-name">Background</span>
+                  <div class="inline-check">
+                    <input type="checkbox" id="transparentBg">
+                    <label for="transparentBg">Transparent</label>
+                  </div>
+                </div>
+              </div>
+              <div class="color-swatch-group">
+                <input type="color" id="dotColor" value="#000000" class="color-picker-input">
+                <span class="color-swatch-name">Pattern</span>
+              </div>
+              <div class="color-swatch-group">
+                <input type="color" id="cornerSquareColor" value="#000000" class="color-picker-input">
+                <span class="color-swatch-name">Outer Corner</span>
+              </div>
+              <div class="color-swatch-group">
+                <input type="color" id="cornerDotColor" value="#000000" class="color-picker-input">
+                <span class="color-swatch-name">Inner Corner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- LOGO -->
+          <div class="section-block">
+            <div class="section-header">
+              <span class="section-label">Logo</span>
+              <label class="inline-check" style="cursor:pointer">
+                <input type="checkbox" id="autoLogo" checked>
+                <span>Auto Bank Logo</span>
+              </label>
+            </div>
+            <label class="file-drop-zone" for="logoUpload">
+              <span>⬆</span>
+              <span>Drop image or <u>browse</u></span>
+              <input type="file" id="logoUpload" accept="image/*" style="display:none">
+            </label>
+            <div class="grid-2" style="margin-top:.85rem">
+              <div class="slider-row">
+                <label>Size <span class="slider-val" id="logoSizeLabel">40</span><span class="slider-unit">%</span></label>
+                <input type="range" id="logoSize" min="10" max="60" step="5" value="40" class="range-slider">
+              </div>
+              <div class="slider-row">
+                <label>Margin <span class="slider-val" id="logoMarginLabel">6</span><span class="slider-unit">px</span></label>
+                <input type="range" id="logoMargin" min="0" max="20" step="2" value="6" class="range-slider">
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:.75rem">
+              <div class="inline-check">
+                <input type="checkbox" id="hideDots" checked>
+                <label for="hideDots">Hide dots behind logo</label>
+              </div>
+              <button type="button" class="pill-btn danger" id="clearLogoBtn">✕ Remove</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- FRAME -->
+          <div class="section-block">
+            <div class="section-header">
+              <span class="section-label">Frame & Label</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="enableFrame">
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              </label>
+            </div>
+            <div id="frameOptions" class="frame-options hidden">
+              <div class="grid-2">
+                <div class="control-group"><label>Frame Color</label><input type="color" id="frameColor" value="#6366f1" class="color-picker-input"></div>
+                <div class="control-group"><label>Label Text</label><input type="text" id="frameLabel" placeholder="SCAN ME"></div>
+                <div class="control-group"><label>Text Color</label><input type="color" id="frameLabelColor" value="#ffffff" class="color-picker-input"></div>
+                <div class="control-group">
+                  <label>Style</label>
+                  <select id="frameStyle">
+                    <option value="simple">Simple Border</option>
+                    <option value="banner">Bottom Banner</option>
+                    <option value="rounded">Rounded Card</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
